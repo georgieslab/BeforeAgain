@@ -87,28 +87,121 @@
   letter-spacing: 0.02em;
   transition: color 0.5s ease;
 }
+/* Apple Liquid Glass (2025) Play Button with Dynamic Aura Theme Harmony */
 .universe .primary.play-trigger {
+  position: relative;
+  overflow: hidden;
+  min-height: 54px;
+  min-width: 196px;
+  padding: 0 14px 0 22px;
+  gap: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #f8fcff;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   background:
-    linear-gradient(108deg, var(--theme-accent-deep) 0%, rgba(18, 22, 36, 0.92) 66%, rgba(16, 18, 30, 0.96) 100%) padding-box,
-    linear-gradient(112deg, var(--theme-accent) 0%, var(--theme-border) 55%, var(--theme-accent-soft) 100%) border-box;
-  box-shadow: inset 0 1px 0 var(--theme-accent-soft), 0 6px 24px rgba(0, 0, 0, 0.38), 0 0 20px var(--theme-glow);
-  transition: background 0.6s ease, box-shadow 0.35s ease, transform 0.25s ease, border-color 0.5s ease;
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.08) 44%,
+      var(--theme-accent-soft) 100%
+    );
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.08);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 18px rgba(255, 255, 255, 0.07),
+    0 12px 32px rgba(0, 0, 0, 0.44),
+    0 0 26px var(--theme-glow);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.4s ease,
+    background 0.5s ease;
+}
+.universe .primary.play-trigger::before {
+  content: "";
+  position: absolute;
+  inset: 1px 6px auto 6px;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.04) 68%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.universe .primary.play-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.34) 48%, transparent 72%);
+  transform: translateX(-130%);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
 }
 .universe .primary.play-trigger:is(:hover, :focus-visible) {
-  transform: translateY(-1px);
-  box-shadow: inset 0 0 22px var(--theme-accent-soft), 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 28px var(--theme-accent-soft);
+  transform: translateY(-2px) scale(1.022);
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 var(--theme-accent),
+    inset 0 0 24px var(--theme-accent-soft),
+    0 16px 38px rgba(0, 0, 0, 0.50),
+    0 0 34px var(--theme-accent-soft);
+}
+.universe .primary.play-trigger:is(:hover, :focus-visible)::after {
+  transform: translateX(130%);
+}
+.universe .primary.play-trigger:active {
+  transform: translateY(0) scale(0.978);
+  transition-duration: 0.12s;
+}
+.universe .primary.play-trigger .button-weave {
+  display: none;
+}
+.universe .play-trigger-head {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.universe .play-trigger-label {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
 .universe .play-junction {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: none;
   background: var(--theme-accent);
-  box-shadow: 0 0 10px var(--theme-accent);
+  box-shadow: 0 0 10px var(--theme-accent), 0 0 2px #ffffff;
   transition: background-color 0.5s ease, box-shadow 0.5s ease;
 }
 .universe .play-sigil {
-  color: var(--theme-accent);
-  transition: color 0.5s ease, transform 0.25s ease;
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition: color 0.4s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease;
 }
-.universe .primary.play-trigger .button-weave {
-  stroke: var(--theme-accent);
+.universe .play-sigil .sigil-frame {
+  opacity: 0;
+}
+.universe .primary.play-trigger:is(:hover, :focus-visible) .play-sigil {
+  transform: translateX(2px) scale(1.05);
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-accent);
+  color: #ffffff;
 }
 .universe .wordmark span {
   transition: color 0.6s ease;
