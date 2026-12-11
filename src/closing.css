@@ -1,0 +1,131 @@
+.stage[data-closing="true"] {
+  display: block;
+  padding: 0;
+  margin-bottom: clamp(10px, 3.4vh, 32px);
+  overflow-y: auto;
+  background: radial-gradient(ellipse at 73% 46%, #201b35 0, #101222 36%, #090c15 73%);
+}
+
+.stage[data-closing="true"] .membrane-field {
+  position: absolute;
+  inset: 0 0 0 38%;
+  width: auto;
+  min-height: 0;
+}
+
+.stage[data-closing="true"] .membrane-surface { filter: none }
+
+.closing-page {
+  position: relative;
+  min-height: 100%;
+  width: min(60%, 760px);
+  display: flex;
+  align-items: center;
+  padding: clamp(28px, 6vh, 76px) 0 clamp(28px, 6vh, 76px) clamp(26px, 5.15vw, 96px);
+  z-index: 2;
+}
+
+.closing-copy { max-width: 530px; min-width: 0 }
+.closing-intro { animation: closing-arrival 900ms ease-out both }
+.closing-line {
+  display: block;
+  width: 53px;
+  height: 1px;
+  margin-bottom: clamp(18px, 3.4vh, 32px);
+  background: linear-gradient(90deg, #dfb996, #d6d5ef 62%, transparent);
+  box-shadow: -3px 0 16px #d7ae8850;
+}
+
+.closing-title {
+  max-width: 8ch;
+  color: #f0ecfa;
+  font-size: clamp(3.25rem, 7.2vw, 7.2rem);
+  line-height: .94;
+  text-wrap: balance;
+}
+
+.closing-intro p {
+  margin: clamp(12px, 2.6vh, 24px) 0 clamp(18px, 3.5vh, 34px);
+  color: #d2bbab;
+  font-size: clamp(.94rem, 1.3vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.closing-credits { margin: 0; border-bottom: 1px solid #65758c3c }
+.closing-credits > div {
+  display: grid;
+  grid-template-columns: minmax(94px, .36fr) minmax(0, 1fr);
+  gap: clamp(14px, 2.4vw, 30px);
+  align-items: baseline;
+  padding: clamp(10px, 1.65vh, 17px) 0;
+  border-top: 1px solid #65758c3c;
+  animation: closing-arrival 820ms 180ms ease-out both;
+}
+
+.closing-credits > div:nth-child(2) { animation-delay: 325ms }
+.closing-credits > div:nth-child(3) { animation-delay: 470ms }
+.closing-credits dt {
+  color: #c4e2ef;
+  font: 600 .69rem/1.5 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.closing-credits dd {
+  margin: 0;
+  color: #bac5d7;
+  font-size: clamp(.88rem, 1.07vw, 1.02rem);
+  line-height: 1.5;
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin-top: clamp(14px, 2.8vh, 27px);
+  animation: closing-arrival 720ms 540ms ease-out both;
+}
+
+.closing-back {
+  min-height: 44px;
+  padding: 4px 2px;
+  color: #aebbcf;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: #aebbcf65;
+  text-underline-offset: 4px;
+  font-size: .91rem;
+}
+.closing-back:hover, .closing-back:focus-visible { color: #e6f1ff }
+.closing-actions:focus-within { animation: none }
+.next-reading .passage-ending-actions > .primary:first-child { color: #e4f7fb }
+
+@keyframes closing-arrival {
+  from { opacity: .15; transform: translateY(7px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+
+@media (max-width: 660px) and (orientation: portrait) {
+  .stage[data-closing="true"] .membrane-field {
+    inset: 0 0 auto;
+    height: clamp(112px, 26dvh, 212px);
+  }
+  .closing-page {
+    width: 100%;
+    display: block;
+    padding: clamp(110px, 25dvh, 202px) clamp(17px, 6vw, 32px) 20px;
+  }
+  .closing-line { margin-bottom: 15px }
+  .closing-title { font-size: clamp(2.6rem, 12vw, 4.5rem) }
+  .closing-credits > div { gap: 10px }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .closing-page { width: 63%; padding: 20px 0 20px clamp(18px, 4vw, 40px) }
+  .closing-line { margin-bottom: 10px }
+  .closing-title { max-width: none; font-size: clamp(2.25rem, 6vw, 3.8rem) }
+  .closing-intro p { margin: 6px 0 12px }
+  .closing-credits > div { padding: 7px 0; gap: 10px }
+  .closing-actions { margin-top: 10px }
+}

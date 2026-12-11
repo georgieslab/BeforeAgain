@@ -1,0 +1,419 @@
+import type { Language, Motif, OracleRemainsResponse, Reading, SemanticPhysics, WordResonance } from '../shared/story'
+import type { WordEcho } from './echo'
+
+export type StationId = 'origin' | 'crossing' | 'singularity' | 'echo' | 'silence' | 'memory' | 'horizon'
+export const STATION_IDS: StationId[] = ['origin', 'crossing', 'singularity', 'echo', 'silence', 'memory', 'horizon']
+export type JourneyPointId = StationId
+export type JourneyPointKind = 'player' | 'milestone' | 'fictional'
+
+export function sortedPairKey(a: StationId, b: StationId): string {
+  return [a, b].sort().join(':')
+}
+
+export function parsePairKey(key: string): [StationId, StationId] | null {
+  const parts = key.split(':')
+  if (parts.length !== 2) return null
+  if (!STATION_IDS.includes(parts[0] as StationId)) return null
+  if (!STATION_IDS.includes(parts[1] as StationId)) return null
+  if (parts[0] === parts[1]) return null
+  return [parts[0] as StationId, parts[1] as StationId]
+}
+
+export function shouldShowEpigram(weaves: string[], epigramSeen: boolean): boolean {
+  return !epigramSeen && weaves.length >= 5
+}
+
+export type JourneyState = {
+  daysLived: number | null
+  crossed: boolean
+  singular: boolean
+  word: string | null
+  echo: WordEcho | null
+  listened: boolean
+  motif: Motif | null
+  narrative: string | null
+  seed: string | null
+  readingSource?: Reading['source']
+  opened: boolean
+  anchorsRemaining?: number
+  slips?: number
+  oracleStance?: string | null
+  collapseStability?: number
+  birthReflection?: string | null
+  crossingPrompt?: string | null
+  collapseMemories?: string[] | null
+  wordRiddle?: string | null
+  wordVerdict?: string | null
+  wordResonance?: WordResonance | null
+  bargainRecord?: { question: string; answer: string; reply: string; spared: boolean } | null
+  physics?: SemanticPhysics | null
+}
+
+export type ConstellationNode = {
+  id: JourneyPointId
+  kind: JourneyPointKind
+  stepNumber: number
+  x: number        // ViewBox units (0 to 1000)
+  y: number        // ViewBox units (0 to 1000)
+  labelX: number
+  labelY: number
+  textAnchor: 'start' | 'middle' | 'end'
+  label: string
+  subtitle: string
+  value: string
+  detail: string
+  provenance: string
+  highlights?: string[]
+  motif?: Motif
+}
+
+export type ConstellationFilament = {
+  fromId: JourneyPointId
+  toId: JourneyPointId
+  d: string
+  tension: number  // Opacity / importance factor
+  isResonance?: boolean
+}
+
+export function buildConstellation(
+  state: JourneyState,
+  language: Language,
+  texts: {
+    sourcePlayer: string
+    sourceMilestone: string
+    readingSources: Record<Reading['source'], string>
+    nodes: Record<'origin' | 'crossing' | 'singularity' | 'echo' | 'listening' | 'memory' | 'seed', { label: string; desc: string }>
+    motifNames: Record<Motif, string>
+  },
+  remains?: OracleRemainsResponse | null
+): {
+  nodes: ConstellationNode[]
+  filaments: ConstellationFilament[]
+  rings: { cx: number; cy: number; r: number }[]
+  axes: { x1: number; y1: number; x2: number; y2: number }[]
+  signaturePath: string
+} {
+  const seed = state.echo?.geometrySeed || [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+  const ecc = state.echo?.eccentricity || 0
+  const harm = state.echo?.harmonicRatio || 1
+  const osc = state.echo?.oscillationRate || 1
+  const tension = state.physics?.tension ?? 0.75
+
+  // Central telemetry center (1000 x 1000 viewBox with generous safe margin)
+  const cx = 500
+  const cy = 500
+
+  // Polar rings representing dimensional depth (strictly inside [140..860])
+  const rings = [
+    { cx, cy, r: 120 },
+    { cx, cy, r: 230 },
+    { cx, cy, r: 340 }
+  ]
+
+  // Unique radial harmonic signature sculpted by Echo + SemanticPhysics
+  const wavePts: string[] = []
+  const steps = 72
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * Math.PI * 2
+    const sIdx = seed[i % seed.length] ?? 0.5
+    const mod = 1
+      + 0.14 * Math.sin(a * (3 + Math.round(harm * 2)) + sIdx * 4) * tension
+      + 0.08 * Math.cos(a * (5 + Math.round(osc * 2)) - ecc * 25)
+    const r = 92 * mod
+    const px = cx + Math.cos(a) * r
+    const py = cy + Math.sin(a) * r
+    wavePts.push(`${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`)
+  }
+  const signaturePath = wavePts.join(' ') + ' Z'
+
+  // Subtle telemetry crosshair axes contained within safe bounds
+  const axes = [
+    { x1: 120, y1: cy, x2: 880, y2: cy },
+    { x1: cx, y1: 120, x2: cx, y2: 880 },
+    { x1: 230, y1: 230, x2: 770, y2: 770 },
+    { x1: 770, y1: 230, x2: 230, y2: 770 }
+  ]
+
+  const nodes: ConstellationNode[] = []
+  const format = new Intl.NumberFormat(language)
+  const insights = remains?.nodeInsights
+  const readingLabel = state.readingSource
+    ? texts.readingSources[state.readingSource]
+    : language === 'de' ? 'Erdachte Erzählung' : 'Imagined narrative'
+  const readingProvenance = language === 'de'
+    ? { demo: 'Für den Demomodus verfasst', claude: 'Von Claude generiert', unknown: 'Erdacht für diesen Durchgang' }
+    : { demo: 'Authored for demo mode', claude: 'Generated by Claude', unknown: 'Imagined for this passage' }
+
+  // 1. Origin (Days lived) - Player provided
+  if (state.daysLived !== null) {
+    const ox = 235 + Math.round((seed[0] - 0.5) * 14)
+    const oy = 640 + Math.round((seed[1] - 0.5) * 14)
+    const years = Math.floor(state.daysLived / 365.25)
+    const originHighlights: string[] = [
+      language === 'de' ? `≈ ${years} Jahre Umlaufbahn` : `≈ ${years} orbits completed`
+    ]
+    if (insights?.origin && state.birthReflection) originHighlights.push(state.birthReflection)
+    nodes.push({
+      id: 'origin',
+      kind: 'player',
+      stepNumber: 1,
+      x: ox,
+      y: oy,
+      labelX: 0,
+      labelY: 54,
+      textAnchor: 'middle',
+      label: texts.nodes.origin.label,
+      subtitle: texts.sourcePlayer,
+      value: `${format.format(state.daysLived)} ${texts.nodes.origin.desc}`,
+      detail: insights?.origin || state.birthReflection || (language === 'de'
+        ? `${format.format(state.daysLived)} gelebte Tage (~${years} Jahre) bildeten das reale Ausgangsgewicht dieses Durchgangs.`
+        : `${format.format(state.daysLived)} real lived days (~${years} years) formed the gravitational weight at the threshold.`),
+      provenance: language === 'de' ? 'Vom Spieler eingegebenes Geburtsdatum' : 'Calculated directly from player birthdate',
+      highlights: originHighlights
+    })
+  }
+
+  // 2. The Crossing (Scene 1 -> 2 threshold) - Milestone
+  if (state.crossed) {
+    const kx = 215 + Math.round((seed[2] - 0.5) * 14)
+    const ky = 390 + Math.round((seed[3] - 0.5) * 14)
+    const crossHighlights: string[] = []
+    if (state.crossingPrompt && insights?.crossing) crossHighlights.push(state.crossingPrompt)
+    crossHighlights.push(
+      state.slips
+        ? (language === 'de' ? `${state.slips} Riss(e) im Verlauf` : `${state.slips} fracture(s) across thresholds`)
+        : (language === 'de' ? 'Naht ohne Riss geteilt' : 'Seam parted cleanly')
+    )
+    nodes.push({
+      id: 'crossing',
+      kind: 'milestone',
+      stepNumber: 2,
+      x: kx,
+      y: ky,
+      labelX: 0,
+      labelY: -44,
+      textAnchor: 'middle',
+      label: texts.nodes.crossing.label,
+      subtitle: texts.sourceMilestone,
+      value: state.oracleStance
+        ? `“${state.oracleStance}”`
+        : (language === 'de' ? 'Membrandurchquerung' : 'Membrane Transmutation'),
+      detail: insights?.crossing
+        || state.crossingPrompt
+        || (state.oracleStance
+          ? (language === 'de'
+            ? `Über die Schwelle mitgenommen: „${state.oracleStance}“.`
+            : `Carried across the threshold: “${state.oracleStance}”.`)
+          : texts.nodes.crossing.desc),
+      provenance: language === 'de' ? 'Orakel-Dialog am Übergang' : 'Oracle dialogue & player stance at Scene 2',
+      highlights: crossHighlights
+    })
+  }
+
+  // 3. Singularity (Scene 3 Countdown to zero) - Milestone
+  if (state.singular) {
+    const qx = 370 + Math.round((seed[4] - 0.5) * 12)
+    const qy = 215 + Math.round((seed[5] - 0.5) * 12)
+    const mems = (state.collapseMemories || []).filter(Boolean)
+    const singHighlights: string[] = [...mems]
+    if (state.collapseStability !== undefined) {
+      singHighlights.push(
+        language === 'de'
+          ? `${Math.round(state.collapseStability * 100)}% Kernstabilität · ${state.anchorsRemaining ?? 3}/3 Anker`
+          : `${Math.round(state.collapseStability * 100)}% core stability · ${state.anchorsRemaining ?? 3}/3 anchors`
+      )
+    }
+    nodes.push({
+      id: 'singularity',
+      kind: 'milestone',
+      stepNumber: 3,
+      x: qx,
+      y: qy,
+      labelX: -12,
+      labelY: -44,
+      textAnchor: 'end',
+      label: texts.nodes.singularity.label,
+      subtitle: texts.sourceMilestone,
+      value: mems[0]
+        ? `“${mems[0]}”`
+        : (language === 'de' ? 'Nullpunkt / Zeitumkehr' : 'Zero Point / Singularity'),
+      detail: insights?.singularity
+        || (mems.length
+          ? (language === 'de'
+            ? `Im freien Fall zur Null blitzten diese Bilder auf: ${mems.join(' · ')}`
+            : `Flashing past as the days unwound to zero: ${mems.join(' · ')}`)
+          : texts.nodes.singularity.desc),
+      provenance: language === 'de' ? 'Erinnerungsblitze im Rücklauf' : 'Sensory flashes surfaced during Scene 3 collapse',
+      highlights: singHighlights
+    })
+  }
+
+  // 4. The Echo (Scene 4 Chosen Word) - Player provided
+  if (state.word) {
+    const wx = 630 + Math.round((seed[6] - 0.5) * 12 + ecc * 100)
+    const wy = 215 + Math.round((seed[7] - 0.5) * 12)
+    const echoHighlights: string[] = []
+    if (state.wordVerdict && insights?.echo) echoHighlights.push(state.wordVerdict)
+    if (state.wordRiddle) echoHighlights.push(state.wordRiddle)
+    echoHighlights.push(
+      language === 'de'
+        ? `Schwingung ${(state.echo?.oscillationRate ?? 1).toFixed(2)}× · Farbdrift ${state.echo?.hue ?? 0}°`
+        : `Oscillation ${(state.echo?.oscillationRate ?? 1).toFixed(2)}× · Hue drift ${state.echo?.hue ?? 0}°`
+    )
+    nodes.push({
+      id: 'echo',
+      kind: 'player',
+      stepNumber: 4,
+      x: wx,
+      y: wy,
+      labelX: 12,
+      labelY: -44,
+      textAnchor: 'start',
+      label: texts.nodes.echo.label,
+      subtitle: texts.sourcePlayer,
+      value: `“${state.word}”`,
+      detail: insights?.echo
+        || state.wordVerdict
+        || (language === 'de'
+          ? `„${state.word}“ prägte das Echo-Feld mit Schwingungsrate ${(state.echo?.oscillationRate ?? 1).toFixed(2)}×.`
+          : `“${state.word}” imprinted the threshold wireframe at ${(state.echo?.oscillationRate ?? 1).toFixed(2)}× oscillation.`),
+      provenance: language === 'de' ? 'Gewähltes Wort aus Szene 4' : 'Word chosen in Scene 4',
+      highlights: echoHighlights
+    })
+  }
+
+  // 5. The Silence / Resonance Lock (Scene 5) - Milestone
+  if (state.listened) {
+    const lx = 785 + Math.round((seed[0] - 0.5) * 14)
+    const ly = 390 + Math.round((seed[1] - 0.5) * 14)
+    const anchorsHeld = state.anchorsRemaining ?? 3
+    const listenHighlights: string[] = []
+    if (state.bargainRecord) {
+      listenHighlights.push(
+        language === 'de' ? `Dein Wort im Feilschen: „${state.bargainRecord.answer}“` : `Last Bargain plea: “${state.bargainRecord.answer}”`,
+        state.bargainRecord.reply
+      )
+    } else {
+      listenHighlights.push(
+        language === 'de'
+          ? `${anchorsHeld}/3 Anker bewahrt · Feldmodus: ${state.physics?.mode || 'calm'}`
+          : `${anchorsHeld}/3 anchors held · Field mode: ${state.physics?.mode || 'calm'}`
+      )
+    }
+    nodes.push({
+      id: 'silence',
+      kind: 'milestone',
+      stepNumber: 5,
+      x: lx,
+      y: ly,
+      labelX: 0,
+      labelY: -44,
+      textAnchor: 'middle',
+      label: texts.nodes.listening.label,
+      subtitle: texts.sourceMilestone,
+      value: state.bargainRecord
+        ? (language === 'de' ? 'Am letzten Anker bewahrt' : 'Spared at the Last Bargain')
+        : `${anchorsHeld}/3 ${language === 'de' ? 'Anker gehalten' : 'anchors held'}`,
+      detail: insights?.listening
+        || state.bargainRecord?.reply
+        || (language === 'de'
+          ? `Die Resonanz rastete mit ${anchorsHeld} von 3 Ankern im Modus „${state.physics?.mode || 'calm'}“ ein.`
+          : `Harmonic lock stabilized with ${anchorsHeld} of 3 anchors in ${state.physics?.mode || 'calm'} field mode.`),
+      provenance: state.bargainRecord
+        ? (language === 'de' ? 'Letztes Feilschen & Resonanzschloss' : 'Last Anchor Bargain & Harmonic Lock')
+        : (language === 'de' ? 'Resonanzschloss in Szene 5' : 'Harmonic Lock convergence in Scene 5'),
+      highlights: listenHighlights
+    })
+  }
+
+  // 6. The Memory (Scene 6 Motif & Narrative) - Fictional
+  if (state.motif && state.narrative && state.opened) {
+    const mx = 765 + Math.round((seed[2] - 0.5) * 14)
+    const my = 640 + Math.round((seed[3] - 0.5) * 14)
+    nodes.push({
+      id: 'memory',
+      kind: 'fictional',
+      stepNumber: 6,
+      motif: state.motif,
+      x: mx,
+      y: my,
+      labelX: 0,
+      labelY: 54,
+      textAnchor: 'middle',
+      label: texts.nodes.memory.label,
+      subtitle: readingLabel,
+      value: texts.motifNames[state.motif],
+      detail: state.narrative,
+      provenance: readingProvenance[state.readingSource ?? 'unknown']
+    })
+  }
+
+  // 7. The Horizon (Scene 6 Seed) - Fictional
+  if (state.seed && state.opened) {
+    const sx = 500 + Math.round((seed[4] - 0.5) * 14)
+    const sy = 790 + Math.round((seed[5] - 0.5) * 12)
+    nodes.push({
+      id: 'horizon',
+      kind: 'fictional',
+      stepNumber: 7,
+      x: sx,
+      y: sy,
+      labelX: 0,
+      labelY: 54,
+      textAnchor: 'middle',
+      label: texts.nodes.seed.label,
+      subtitle: readingLabel,
+      value: language === 'de' ? 'Der nächste Keim' : 'The Next Seed',
+      detail: state.seed,
+      provenance: readingProvenance[state.readingSource ?? 'unknown']
+    })
+  }
+
+  // Connecting filaments along the non-intersecting perimeter orbit
+  const nodeMap = new Map(nodes.map(n => [n.id, n]))
+  const filaments: ConstellationFilament[] = []
+
+  function connectArc(fromId: JourneyPointId, toId: JourneyPointId, curveOffset: number, tension: number, isResonance = false) {
+    const a = nodeMap.get(fromId)
+    const b = nodeMap.get(toId)
+    if (!a || !b) return
+    const dx = b.x - a.x
+    const dy = b.y - a.y
+    const len = Math.hypot(dx, dy)
+    if (len < 1) return
+    // Normal vector perpendicular to chord
+    const nx = -dy / len
+    const ny = dx / len
+    // Control point displaced radially
+    const mx = (a.x + b.x) * 0.5 + nx * curveOffset
+    const my = (a.y + b.y) * 0.5 + ny * curveOffset
+    const d = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`
+    filaments.push({ fromId, toId, d, tension, isResonance })
+  }
+
+  // Sequential harmonic perimeter flow (NO lines cross over each other):
+  // 1 (Origin) -> 2 (Crossing) -> 3 (Singularity) -> 4 (Echo) -> 5 (Silence) -> 6 (Memory) -> 7 (Horizon) -> 1 (Origin)
+  connectArc('origin', 'crossing', -30, 0.85)
+  connectArc('crossing', 'singularity', -35, 0.90)
+  connectArc('singularity', 'echo', -25, 0.95)
+  connectArc('echo', 'silence', -35, 0.90)
+  connectArc('silence', 'memory', -30, 0.85)
+  connectArc('memory', 'horizon', -35, 0.80)
+
+  // Subtle return filament closing the life cycle from Horizon back to Origin
+  if (nodeMap.has('horizon') && nodeMap.has('origin')) {
+    connectArc('horizon', 'origin', -35, 0.45, true)
+  }
+
+  // Subtle interior resonance bridges (non-crossing, strictly along symmetric axes)
+  if (nodeMap.has('crossing') && nodeMap.has('silence')) {
+    // Equinox axis connecting boundary crossing with quiet listening
+    connectArc('crossing', 'silence', 0, 0.30, true)
+  }
+  if (nodeMap.has('singularity') && nodeMap.has('horizon')) {
+    // Solstice axis connecting the zero collapse with the next horizon
+    connectArc('singularity', 'horizon', 0, 0.32, true)
+  }
+
+  return { nodes, filaments, rings, axes, signaturePath }
+}
