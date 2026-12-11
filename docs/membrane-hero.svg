@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="BEFORE AGAIN animated 3D wireframe membrane">
+  <defs>
+    <radialGradient id="bg" cx="62%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#1e1738" />
+      <stop offset="48%" stop-color="#0d1120" />
+      <stop offset="100%" stop-color="#07080d" />
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d8c0fa" stop-opacity="0.34" />
+      <stop offset="48%" stop-color="#9de8f5" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#07080d" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wireCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a2eaf4" />
+      <stop offset="50%" stop-color="#d8c0fa" />
+      <stop offset="100%" stop-color="#f3dfb2" />
+    </linearGradient>
+    <linearGradient id="wireViolet" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c4a6fa" stop-opacity="0.85" />
+      <stop offset="55%" stop-color="#7ecfe8" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#f4beb6" stop-opacity="0.75" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#d8c0fa" />
+      <stop offset="100%" stop-color="#9de8f5" />
+    </linearGradient>
+    <linearGradient id="glint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9de8f5" stop-opacity="0" />
+      <stop offset="50%" stop-color="#d8c0fa" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#9de8f5" stop-opacity="0" />
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="frameClip">
+      <rect x="1" y="1" width="898" height="318" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Nocturnal Stage Backdrop -->
+    <rect width="900" height="320" rx="18" fill="url(#bg)" />
+
+    <!-- Subtle Ambient Aura behind Membrane -->
+    <ellipse cx="615" cy="160" rx="190" ry="150" fill="url(#coreGlow)">
+      <animate attributeName="rx" values="180;205;180" dur="7s" repeatCount="indefinite" />
+      <animate attributeName="ry" values="145;162;145" dur="7s" repeatCount="indefinite" />
+    </ellipse>
+
+    <!-- Travelling Top Border Light Glint -->
+    <rect x="-260" y="0.5" width="260" height="2" fill="url(#glint)">
+      <animate attributeName="x" values="-260;900;-260" dur="10s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Left Editorial Title Block -->
+    <g transform="translate(56, 98)">
+      <line x1="0" y1="0" x2="24" y2="0" stroke="#d8c0fa" stroke-width="2" />
+      <text x="34" y="4" fill="#b8c9dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2.4">INTERACTIVE SCI-FI MICRO-GAME</text>
+      <text x="0" y="56" fill="url(#titleGrad)" font-family="'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="42" font-weight="500" letter-spacing="6">BEFORE AGAIN</text>
+      <text x="0" y="90" fill="#a7b7ca" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">
+        Carry one detail from an imagined life through the dark
+      </text>
+      <text x="0" y="112" fill="#a7b7ca" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">
+        and see what it becomes in the next.
+      </text>
+    </g>
+
+    <!-- Animated 3D Wireframe Membrane Sphere (Right) -->
+    <g transform="translate(625, 160)">
+      <!-- Dashed Elliptical Orbit Guide -->
+      <ellipse cx="0" cy="0" rx="146" ry="102" fill="none" stroke="rgba(216,192,250,0.22)" stroke-width="1" stroke-dasharray="3 5" />
+
+      <!-- Rotating Inner Wireframe Shell -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite" />
+
+        <!-- Outer Silhouette Rings -->
+        <ellipse cx="0" cy="0" rx="92" ry="96" fill="none" stroke="url(#wireCyan)" stroke-width="1.15" opacity="0.72">
+          <animate attributeName="rx" values="90;96;90" dur="6s" repeatCount="indefinite" />
+        </ellipse>
+        <ellipse cx="0" cy="0" rx="96" ry="86" fill="none" stroke="url(#wireViolet)" stroke-width="0.9" opacity="0.52" transform="rotate(24)" />
+
+        <!-- Longitudinal 3D Meridians -->
+        <ellipse cx="0" cy="0" rx="74" ry="95" fill="none" stroke="url(#wireCyan)" stroke-width="0.85" opacity="0.58" transform="rotate(-18)">
+          <animate attributeName="rx" values="70;80;70" dur="5.2s" repeatCount="indefinite" />
+        </ellipse>
+        <ellipse cx="0" cy="0" rx="52" ry="94" fill="none" stroke="url(#wireViolet)" stroke-width="0.85" opacity="0.62" transform="rotate(14)">
+          <animate attributeName="rx" values="46;60;46" dur="6.4s" repeatCount="indefinite" />
+        </ellipse>
+        <ellipse cx="0" cy="0" rx="28" ry="93" fill="none" stroke="#e4f9ff" stroke-width="0.9" opacity="0.75" transform="rotate(-6)">
+          <animate attributeName="rx" values="22;36;22" dur="4.8s" repeatCount="indefinite" />
+        </ellipse>
+
+        <!-- Latitudinal 3D Ribbons -->
+        <ellipse cx="0" cy="0" rx="94" ry="62" fill="none" stroke="url(#wireViolet)" stroke-width="0.8" opacity="0.5" transform="rotate(-22)" />
+        <ellipse cx="0" cy="0" rx="92" ry="38" fill="none" stroke="url(#wireCyan)" stroke-width="0.85" opacity="0.58" transform="rotate(16)" />
+        <ellipse cx="0" cy="0" rx="88" ry="18" fill="none" stroke="#d8c0fa" stroke-width="0.85" opacity="0.64" transform="rotate(-12)" />
+
+        <!-- Diagonal Geodesic Facet Crossings -->
+        <path d="M-84 -36 Q 0 -78 84 -24 M-88 22 Q 0 76 86 18 M-58 -74 Q 14 0 -46 78 M46 -78 Q -12 0 58 74"
+          fill="none" stroke="url(#wireCyan)" stroke-width="0.75" opacity="0.52" />
+
+        <!-- Three Luminous Anchor Nodes on the Surface -->
+        <circle cx="-64" cy="64" r="3.4" fill="#fff4d8" filter="url(#softGlow)">
+          <animate attributeName="opacity" values="0.6;1;0.6" dur="3.4s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="58" cy="68" r="3.4" fill="#c6f5ff" filter="url(#softGlow)">
+          <animate attributeName="opacity" values="1;0.55;1" dur="3.8s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="8" cy="-84" r="3.2" fill="#e6d4ff" filter="url(#softGlow)">
+          <animate attributeName="opacity" values="0.7;1;0.7" dur="4.2s" repeatCount="indefinite" />
+        </circle>
+      </g>
+
+      <!-- Counter-Rotating Subtle Inner Core Halo -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite" />
+        <ellipse cx="0" cy="0" rx="44" ry="26" fill="none" stroke="#f3dfb2" stroke-width="0.7" stroke-dasharray="4 6" opacity="0.46" />
+      </g>
+
+      <!-- 4 Orbiting Translucent Pastel Mood Spheres -->
+      <g>
+        <circle r="11" fill="rgba(243,223,178,0.22)" stroke="#f3dfb2" stroke-width="1" filter="url(#softGlow)">
+          <animateMotion dur="22s" repeatCount="indefinite" path="M -146 0 A 146 102 0 1 0 146 0 A 146 102 0 1 0 -146 0" />
+        </circle>
+        <circle r="11" fill="rgba(216,192,250,0.22)" stroke="#d8c0fa" stroke-width="1" filter="url(#softGlow)">
+          <animateMotion dur="22s" begin="-5.5s" repeatCount="indefinite" path="M -146 0 A 146 102 0 1 0 146 0 A 146 102 0 1 0 -146 0" />
+        </circle>
+        <circle r="11" fill="rgba(244,190,182,0.22)" stroke="#f4beb6" stroke-width="1" filter="url(#softGlow)">
+          <animateMotion dur="22s" begin="-11s" repeatCount="indefinite" path="M -146 0 A 146 102 0 1 0 146 0 A 146 102 0 1 0 -146 0" />
+        </circle>
+        <circle r="11" fill="rgba(182,235,216,0.22)" stroke="#b6ebd8" stroke-width="1" filter="url(#softGlow)">
+          <animateMotion dur="22s" begin="-16.5s" repeatCount="indefinite" path="M -146 0 A 146 102 0 1 0 146 0 A 146 102 0 1 0 -146 0" />
+        </circle>
+      </g>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Glass Border -->
+  <rect x="1" y="1" width="898" height="318" rx="18" fill="none" stroke="rgba(216,192,250,0.28)" stroke-width="1" />
+</svg>

@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="public/membrane-mark.svg" alt="BEFORE AGAIN" width="68" height="62" />
+<img src="docs/membrane-hero.svg" alt="BEFORE AGAIN animated 3D wireframe membrane banner" width="900" />
 
-# BEFORE AGAIN
-
-**A bilingual (EN / DE) interactive sci-fi literary experience and 3D Canvas micro-game about memory, temporal inversion, and what survives across lives.**
+<br />
 
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=0b0f19)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -16,7 +14,7 @@
 
 <br />
 
-[Experience](#-the-6-scene-passage) · [3D Micro-Games](#-three-3d-canvas-puzzles) · [Vesper Companion](#-vesper--claude-oracle) · [Quick Start](#-quick-start) · [Architecture](#-project-layout)
+[Portfolio Showcase](https://georgieslab.github.io/BeforeAgain/) · [Experience](#-the-6-scene-passage) · [3D Micro-Games](#-three-3d-canvas-puzzles) · [Vesper Companion](#-vesper--claude-oracle) · [Quick Start](#-quick-start) · [Architecture](#-project-layout)
 
 <br />
 
