@@ -3,8 +3,24 @@ import type { ReactNode } from 'react'
 const paths: Record<string, ReactNode> = {
   enter: <path d="M4 12h14m-6-6 6 6-6 6"/>,
   calendar: <><rect x="4" y="5.5" width="16" height="15" rx="1.4"/><path d="M8 3v5m8-5v5M4 10.5h16M8 14h2m3 0h2"/></>,
-  sound: <path d="M2 10v4m4-8v12m4-15v18m4-13v10m4-13v14m4-10v4"/>,
-  muted: <path d="M2 11v2m4-5v8m4-10v12m4-9v6m4-7v8m4-5v2"/>,
+  sound: (
+    <g className="sound-eq sound-eq-on">
+      <line className="eq-bar eq-1" x1="4" y1="8" x2="4" y2="16" />
+      <line className="eq-bar eq-2" x1="8" y1="5" x2="8" y2="19" />
+      <line className="eq-bar eq-3" x1="12" y1="3.5" x2="12" y2="20.5" />
+      <line className="eq-bar eq-4" x1="16" y1="6" x2="16" y2="18" />
+      <line className="eq-bar eq-5" x1="20" y1="9" x2="20" y2="15" />
+    </g>
+  ),
+  muted: (
+    <g className="sound-eq sound-eq-off">
+      <line className="eq-bar eq-1" x1="4" y1="11" x2="4" y2="13" />
+      <line className="eq-bar eq-2" x1="8" y1="10" x2="8" y2="14" />
+      <line className="eq-bar eq-3" x1="12" y1="9" x2="12" y2="15" />
+      <line className="eq-bar eq-4" x1="16" y1="10" x2="16" y2="14" />
+      <line className="eq-bar eq-5" x1="20" y1="11" x2="20" y2="13" />
+    </g>
+  ),
   headphones: <><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="17" y="12" width="4" height="8" rx="1"/></>,
   fragment: <path d="m12 2 7 9-7 11-7-11Zm0 0v20"/>,
   cross: <path d="M6 6l12 12M6 18L18 6"/>,

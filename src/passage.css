@@ -203,58 +203,466 @@
   border-color: var(--theme-accent);
   color: #ffffff;
 }
+/* Apple Liquid Glass (2026) Top Bar — Round, Glassy, Aura-Harmonized */
+.universe .topbar {
+  gap: 14px;
+}
+.universe .topbar .tools {
+  gap: 9px;
+}
+.universe .wordmark {
+  gap: 12px;
+  cursor: default;
+}
 .universe .wordmark span {
-  transition: color 0.6s ease;
+  font-family: "Space Grotesk", "Bahnschrift", "Avenir Next", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    var(--theme-accent) 32%,
+    #ffffff 50%,
+    var(--theme-accent) 68%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px var(--theme-glow));
+  animation:
+    wordmark-arrive 1.1s cubic-bezier(0.22, 1, 0.36, 1) both,
+    wordmark-shimmer 7.2s ease-in-out infinite;
+  transition: letter-spacing 0.35s ease, filter 0.45s ease;
+}
+.universe .wordmark:hover span {
+  letter-spacing: 0.32em;
+  filter: drop-shadow(0 0 12px var(--theme-accent-soft));
+}
+.universe .wordmark img {
+  width: 38px;
+  height: 36px;
+  padding: 5px 6px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 6px 18px rgba(0, 0, 0, 0.30),
+    0 0 14px var(--theme-glow);
+  animation: logo-emblem-breathe 5.6s ease-in-out infinite;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease, filter 0.45s ease;
+}
+.universe .wordmark:hover img {
+  transform: scale(1.08) rotate(-4deg);
+  border-color: var(--theme-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    0 8px 22px rgba(0, 0, 0, 0.38),
+    0 0 22px var(--theme-accent-soft);
+}
+@keyframes wordmark-arrive {
+  from { opacity: 0; letter-spacing: 0.44em; transform: translateX(-4px); }
+  to   { opacity: 1; letter-spacing: 0.28em; transform: none; }
+}
+@keyframes wordmark-shimmer {
+  0%   { background-position: 110% 50%; }
+  50%  { background-position: -10% 50%; }
+  100% { background-position: 110% 50%; }
+}
+@keyframes logo-emblem-breathe {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 18px rgba(0, 0, 0, 0.30), 0 0 14px var(--theme-glow);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(2.5deg) scale(1.03);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 8px 22px rgba(0, 0, 0, 0.36), 0 0 22px var(--theme-accent-soft);
+  }
 }
 .universe[data-motif-choice] .wordmark img {
+  border-color: var(--theme-border);
   filter: drop-shadow(0 0 6px var(--theme-accent-soft));
 }
-.universe .languages button[aria-pressed="true"]::after,
-.universe .languages button[aria-pressed="true"] {
+
+/* Shared Liquid Glass Capsule Chrome for Topbar Controls */
+.universe .topbar :is(.github-link, .vesper-toggle, .audio, .anchors-hud) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  height: 38px;
+  padding: 0 13px 0 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%) brightness(1.06);
+  -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 20px rgba(0, 0, 0, 0.32),
+    0 0 16px var(--theme-glow);
+  color: #e6f2fa;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.35s ease,
+    color 0.25s ease;
+}
+.universe .topbar .anchors-hud {
+  padding: 0 12px;
+  gap: 8px;
+}
+.universe .topbar :is(.github-link, .vesper-toggle, .audio):is(:hover, :focus-visible),
+.universe .topbar .vesper-toggle.vesper-active,
+.universe .topbar .audio[aria-pressed="true"] {
+  transform: translateY(-1px) scale(1.02);
   border-color: var(--theme-accent);
+  color: #ffffff;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    var(--theme-accent-soft) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    inset 0 -1px 0 var(--theme-accent-soft),
+    0 10px 24px rgba(0, 0, 0, 0.38),
+    0 0 22px var(--theme-accent-soft);
+}
+.universe .topbar :is(.github-link, .vesper-toggle, .audio):active {
+  transform: translateY(0) scale(0.975);
+}
+
+/* Round Glassy Icon Wells inside Topbar Buttons */
+.universe .topbar :is(.github-link, .vesper-toggle, .audio) svg {
+  width: 24px;
+  height: 24px;
+  padding: 4.5px;
+  border-radius: 50%;
+  flex: none;
   color: var(--theme-accent);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05) 75%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
-.universe .vesper-toggle,
-.universe .audio,
-.universe .github-link {
-  border-color: var(--theme-border);
-  transition: border-color 0.35s ease, background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
-}
-.universe .vesper-toggle:is(:hover, :focus-visible),
-.universe .audio:is(:hover, :focus-visible),
-.universe .github-link:is(:hover, :focus-visible) {
+.universe .topbar :is(.github-link, .vesper-toggle, .audio):is(:hover, :focus-visible) svg,
+.universe .topbar .vesper-toggle.vesper-active svg,
+.universe .topbar .audio[aria-pressed="true"] svg {
+  transform: scale(1.06);
   border-color: var(--theme-accent);
-  color: #f4fbff;
-  box-shadow: 0 0 14px var(--theme-glow);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.32), var(--theme-accent-soft) 85%);
+  color: #ffffff;
 }
 .universe .vesper-toggle svg circle {
   fill: var(--theme-accent);
-  transition: fill 0.5s ease;
+  transition: fill 0.4s ease;
 }
 
-/* Topbar GitHub Link Button */
-.github-link {
+/* Live Animated Sound Equalizer Bars + Sliding Apple Glass Switch */
+.universe .topbar .audio {
+  padding: 0 9px 0 7px;
+  gap: 8px;
+}
+.sound-eq .eq-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.sound-eq-off .eq-bar {
+  opacity: 0.58;
+  animation: eq-idle-breathe 3.4s ease-in-out infinite alternate;
+}
+.sound-eq-off .eq-2 { animation-delay: -0.5s; }
+.sound-eq-off .eq-3 { animation-delay: -1.1s; }
+.sound-eq-off .eq-4 { animation-delay: -1.7s; }
+.sound-eq-off .eq-5 { animation-delay: -2.2s; }
+
+.sound-eq-on .eq-1 { animation: eq-dance 0.92s ease-in-out infinite alternate; }
+.sound-eq-on .eq-2 { animation: eq-dance 0.74s ease-in-out -0.22s infinite alternate; }
+.sound-eq-on .eq-3 { animation: eq-dance 0.64s ease-in-out -0.45s infinite alternate; }
+.sound-eq-on .eq-4 { animation: eq-dance 0.82s ease-in-out -0.15s infinite alternate; }
+.sound-eq-on .eq-5 { animation: eq-dance 1.04s ease-in-out -0.35s infinite alternate; }
+
+@keyframes eq-dance {
+  0%   { transform: scaleY(0.32); opacity: 0.7; }
+  50%  { transform: scaleY(1.08); opacity: 1; }
+  100% { transform: scaleY(0.52); opacity: 0.85; }
+}
+@keyframes eq-idle-breathe {
+  from { transform: scaleY(0.85); }
+  to   { transform: scaleY(1.18); }
+}
+
+.audio-switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid rgba(122, 157, 238, 0.28);
-  border-radius: 4px;
-  background: linear-gradient(120deg, rgba(20, 28, 42, 0.72), rgba(14, 17, 28, 0.78));
-  color: #c8dce8;
-  text-decoration: none;
-  font: 11px/1 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.github-link svg {
-  color: var(--theme-accent);
+  width: 34px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.42);
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
   flex: none;
 }
+.audio-thumb {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  color: #101624;
+  background: linear-gradient(145deg, #ffffff 0%, #c8d8e6 100%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 6px rgba(255, 255, 255, 0.35);
+  transform: translateX(0);
+  transition: transform 0.38s cubic-bezier(0.22, 1.28, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+}
+.universe .topbar .audio .audio-thumb svg {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #101624;
+  transform: none;
+}
+.universe .topbar .audio[aria-pressed="true"] .audio-switch {
+  border-color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 10px var(--theme-accent-soft);
+}
+.universe .topbar .audio[aria-pressed="true"] .audio-thumb {
+  transform: translateX(13px);
+  background: linear-gradient(145deg, #ffffff 10%, var(--theme-accent) 100%);
+  box-shadow: 0 0 10px var(--theme-accent), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.universe .topbar .audio[aria-pressed="true"] .audio-thumb svg {
+  animation: note-sway 1.4s ease-in-out infinite alternate;
+}
+@keyframes note-sway {
+  from { transform: rotate(-10deg) translateY(0.5px); }
+  to   { transform: rotate(10deg) translateY(-1px); }
+}
 @media (max-width: 660px) {
-  .github-link { padding: 0 9px; }
-  .github-link span { display: none; }
+  .audio-switch { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-eq .eq-bar,
+  .universe .topbar .audio[aria-pressed="true"] .audio-thumb svg,
+  .universe .wordmark span,
+  .universe .wordmark img { animation: none !important; }
+  .audio-thumb { transition: none; }
+}
+
+/* Live Animated Sound Equalizer Bars + Sliding Apple Glass Switch */
+.universe .topbar .audio {
+  padding: 0 9px 0 7px;
+  gap: 8px;
+}
+.sound-eq .eq-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.sound-eq-off .eq-bar {
+  opacity: 0.58;
+  animation: eq-idle-breathe 3.4s ease-in-out infinite alternate;
+}
+.sound-eq-off .eq-2 { animation-delay: -0.5s; }
+.sound-eq-off .eq-3 { animation-delay: -1.1s; }
+.sound-eq-off .eq-4 { animation-delay: -1.7s; }
+.sound-eq-off .eq-5 { animation-delay: -2.2s; }
+
+.sound-eq-on .eq-1 { animation: eq-dance 0.92s ease-in-out infinite alternate; }
+.sound-eq-on .eq-2 { animation: eq-dance 0.74s ease-in-out -0.22s infinite alternate; }
+.sound-eq-on .eq-3 { animation: eq-dance 0.64s ease-in-out -0.45s infinite alternate; }
+.sound-eq-on .eq-4 { animation: eq-dance 0.82s ease-in-out -0.15s infinite alternate; }
+.sound-eq-on .eq-5 { animation: eq-dance 1.04s ease-in-out -0.35s infinite alternate; }
+
+@keyframes eq-dance {
+  0%   { transform: scaleY(0.32); opacity: 0.7; }
+  50%  { transform: scaleY(1.08); opacity: 1; }
+  100% { transform: scaleY(0.52); opacity: 0.85; }
+}
+@keyframes eq-idle-breathe {
+  from { transform: scaleY(0.85); }
+  to   { transform: scaleY(1.18); }
+}
+
+.audio-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 34px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.42);
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  flex: none;
+}
+.audio-thumb {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  color: #101624;
+  background: linear-gradient(145deg, #ffffff 0%, #c8d8e6 100%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 6px rgba(255, 255, 255, 0.35);
+  transform: translateX(0);
+  transition: transform 0.38s cubic-bezier(0.22, 1.28, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+}
+.universe .topbar .audio .audio-thumb svg {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #101624;
+  transform: none;
+}
+.universe .topbar .audio[aria-pressed="true"] .audio-switch {
+  border-color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 10px var(--theme-accent-soft);
+}
+.universe .topbar .audio[aria-pressed="true"] .audio-thumb {
+  transform: translateX(13px);
+  background: linear-gradient(145deg, #ffffff 10%, var(--theme-accent) 100%);
+  box-shadow: 0 0 10px var(--theme-accent), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.universe .topbar .audio[aria-pressed="true"] .audio-thumb svg {
+  animation: note-sway 1.4s ease-in-out infinite alternate;
+}
+@keyframes note-sway {
+  from { transform: rotate(-10deg) translateY(0.5px); }
+  to   { transform: rotate(10deg) translateY(-1px); }
+}
+@media (max-width: 660px) {
+  .audio-switch { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-eq .eq-bar,
+  .universe .topbar .audio[aria-pressed="true"] .audio-thumb svg,
+  .universe .wordmark span,
+  .universe .wordmark img { animation: none !important; }
+  .audio-thumb { transition: none; }
+}
+
+/* Apple Glass Segmented Pill Control for EN / DE */
+.universe .topbar .languages {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    0 6px 20px rgba(0, 0, 0, 0.32),
+    0 0 14px var(--theme-glow);
+}
+.universe .topbar .languages button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 30px;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  color: #b8cad8;
+  transition: background 0.28s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.lang-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  opacity: 0.56;
+  filter: saturate(0.85);
+  transition: opacity 0.24s ease, transform 0.24s ease, filter 0.24s ease;
+}
+.lang-flag svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.universe .topbar .languages button:enabled:hover .lang-flag {
+  opacity: 0.92;
+  filter: saturate(1.05);
+  transform: scale(1.06);
+}
+.universe .topbar .languages button[aria-pressed="true"] {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.26), var(--theme-accent-soft));
+  border: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    0 2px 10px rgba(0, 0, 0, 0.28);
+}
+.universe .topbar .languages button[aria-pressed="true"] .lang-flag {
+  opacity: 1;
+  filter: saturate(1.1);
+  transform: scale(1.04);
+}
+.universe .topbar .languages button[aria-pressed="true"]::after {
+  display: none;
+}
+
+@media (max-width: 660px) {
+  .universe .topbar .tools { gap: 6px; }
+  .universe .topbar :is(.github-link, .vesper-toggle, .audio) {
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 6px;
+    justify-content: center;
+  }
+  .universe .topbar .github-link span,
+  .universe .topbar .vesper-toggle span { display: none; }
+  .universe .topbar .languages { height: 36px; }
+  .universe .topbar .languages button { min-width: 30px; height: 28px; min-height: 28px; padding: 0 7px; }
 }
 
 /* Subtle Astronomical Orbit Guide Ring for the 4 Mood Spheres */
@@ -2028,7 +2436,7 @@
 }
 
 @media (forced-colors: active) {
-  .counter-grow, .counter-grow.counter-pulse { background: none; color: CanvasText }
+  .counter-grow, .counter-grow.counter-pulse, .universe .wordmark span, .universe .start-title em { background: none; color: CanvasText }
   .day-horizon-fill, .date-horizon-fill { background: Highlight }
 }
 

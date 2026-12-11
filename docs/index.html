@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BEFORE AGAIN — Interactive Sci-Fi 3D Web Experience</title>
+  <meta name="description" content="Portfolio showcase for BEFORE AGAIN — a bilingual (EN/DE) interactive sci-fi literary micro-game with a live 3D Canvas wireframe membrane, three 3D puzzles, Web Audio synesthesia, and Vesper (Claude AI)." />
+  <meta property="og:title" content="BEFORE AGAIN — Interactive 3D Literary Micro-Game" />
+  <meta property="og:description" content="Live 3D Canvas wireframe membrane, three 3D skill puzzles, Web Audio synesthesia, and a masked multi-turn Claude AI companion." />
+  <meta property="og:image" content="preview-main.png" />
+  <link rel="icon" href="membrane-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --accent: #9de8f5;
+      --accent-soft: rgba(157, 232, 245, 0.24);
+      --border: rgba(140, 186, 224, 0.22);
+      --glow: rgba(132, 214, 240, 0.14);
+      --bg-spot: rgba(24, 44, 72, 0.36);
+      --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      --sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    }
+    [data-aura="thread"] {
+      --accent: #f3dfb2;
+      --accent-soft: rgba(243, 223, 178, 0.26);
+      --border: rgba(243, 223, 178, 0.28);
+      --glow: rgba(243, 223, 178, 0.16);
+      --bg-spot: rgba(108, 82, 36, 0.30);
+    }
+    [data-aura="shell"] {
+      --accent: #d8c0fa;
+      --accent-soft: rgba(216, 192, 250, 0.26);
+      --border: rgba(216, 192, 250, 0.28);
+      --glow: rgba(216, 192, 250, 0.16);
+      --bg-spot: rgba(84, 46, 126, 0.32);
+    }
+    [data-aura="ember"] {
+      --accent: #f4beb6;
+      --accent-soft: rgba(244, 190, 182, 0.26);
+      --border: rgba(244, 190, 182, 0.28);
+      --glow: rgba(244, 190, 182, 0.16);
+      --bg-spot: rgba(120, 46, 46, 0.32);
+    }
+    [data-aura="leaf"] {
+      --accent: #b6ebd8;
+      --accent-soft: rgba(182, 235, 216, 0.26);
+      --border: rgba(182, 235, 216, 0.28);
+      --glow: rgba(182, 235, 216, 0.16);
+      --bg-spot: rgba(28, 92, 78, 0.30);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: #edf3fa;
+      background:
+        radial-gradient(ellipse at 72% 14%, var(--bg-spot) 0%, rgba(10, 12, 22, 0.92) 52%, #07080d 100%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      transition: background 0.7s ease;
+    }
+    a { color: inherit; }
+
+    /* Floating Apple Liquid Glass Top Bar */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 10px 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(14, 18, 30, 0.65));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 12px 34px rgba(0, 0, 0, 0.42);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      background: linear-gradient(95deg, #ffffff 20%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      flex: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font: 500 11px/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #c6d6e4;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+    }
+    .glass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.20), var(--accent-soft));
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 8px 24px rgba(0, 0, 0, 0.36), 0 0 20px var(--glow);
+      color: #ffffff;
+      font: 500 12px/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68), 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 28px var(--accent-soft);
+    }
+    .glass-btn-lg {
+      height: 50px;
+      padding: 0 24px;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+    .glass-btn-ghost {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 6px 20px rgba(0, 0, 0, 0.28);
+      color: #dce9f5;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 20px 96px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+      padding: clamp(32px, 5vw, 60px);
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      background: radial-gradient(ellipse at 75% 48%, var(--bg-spot) 0%, rgba(12, 15, 26, 0.88) 58%, rgba(8, 10, 18, 0.95) 100%);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 46px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      transition: border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      width: 36%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.75;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 500 11px/1 var(--mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.8rem, 5.2vw, 4.7rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      color: #f6f9fe;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(115deg, #ffffff 15%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      margin: 0 0 26px;
+      max-width: 48ch;
+      color: #b7c4d6;
+      font-size: 1.06rem;
+      line-height: 1.65;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .aura-picker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .aura-label {
+      font: 500 10px/1 var(--mono);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8ea6bc;
+      margin-right: 4px;
+    }
+    .aura-orb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .aura-orb:hover, .aura-orb[aria-pressed="true"] {
+      transform: scale(1.18);
+      border-color: #ffffff;
+    }
+    .orb-default { background: radial-gradient(circle at 35% 30%, rgba(186, 240, 252, 0.55), rgba(110, 198, 224, 0.18)); }
+    .orb-thread  { background: radial-gradient(circle at 35% 30%, rgba(250, 236, 204, 0.55), rgba(232, 206, 152, 0.18)); }
+    .orb-shell   { background: radial-gradient(circle at 35% 30%, rgba(232, 216, 255, 0.55), rgba(196, 170, 242, 0.18)); }
+    .orb-ember   { background: radial-gradient(circle at 35% 30%, rgba(252, 214, 206, 0.55), rgba(236, 172, 162, 0.18)); }
+    .orb-leaf    { background: radial-gradient(circle at 35% 30%, rgba(206, 246, 232, 0.55), rgba(154, 222, 200, 0.18)); }
+
+    .hero-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 440px;
+      justify-self: center;
+    }
+    #demo-membrane {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Section Headings */
+    section.block {
+      margin-top: 72px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: #f4f8fd;
+    }
+    .section-head p {
+      margin: 0;
+      color: #9ab0c6;
+      max-width: 52ch;
+      font-size: 0.96rem;
+    }
+
+    /* Preview Frame */
+    .preview-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(11, 14, 24, 0.72);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.52), 0 0 36px var(--glow);
+    }
+    .preview-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Glass Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(14, 18, 30, 0.62));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.30);
+      transition: transform 0.28s ease, border-color 0.35s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border);
+    }
+    .card-kicker {
+      font: 500 10.5px/1 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #f4f8fd;
+    }
+    .card p {
+      margin: 0;
+      color: #aab8ca;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    /* Tech Stack Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      font: 500 11.5px/1 var(--mono);
+      color: #dce9f5;
+    }
+
+    /* Code Box */
+    pre {
+      margin: 0;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(8, 11, 19, 0.88);
+      color: #d6eef8;
+      font: 13px/1.7 var(--mono);
+      overflow-x: auto;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 52px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #8ca0b6;
+      font-size: 0.88rem;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: left; }
+      .hero-canvas-wrap { max-width: 320px; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>BEFORE AGAIN</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#preview">Preview</a>
+        <a href="#puzzles">3D Puzzles</a>
+        <a href="#architecture">AI & Audio</a>
+        <a href="#run">Run Locally</a>
+      </nav>
+      <a class="glass-btn" href="https://github.com/georgieslab/BeforeAgain" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+        </svg>
+        GitHub
+      </a>
+    </header>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Interactive Sci-Fi Portfolio Case Study</div>
+        <h1>Cross the<br /><em>threshold.</em></h1>
+        <p class="lead">
+          <strong>BEFORE AGAIN</strong> is a bilingual (EN / DE) interactive literary experience and 3D Canvas micro-game about memory, temporal inversion, and what survives across lives — powered by a custom 3D wireframe membrane, procedural Web Audio synesthesia, and a 13-stage Claude AI Oracle &amp; companion.
+        </p>
+        <div class="hero-actions">
+          <a class="glass-btn glass-btn-lg" href="https://github.com/georgieslab/BeforeAgain" target="_blank" rel="noopener noreferrer">
+            Explore Repository →
+          </a>
+          <a class="glass-btn glass-btn-lg glass-btn-ghost" href="#run">
+            Run Locally
+          </a>
+        </div>
+        <div class="aura-picker" role="group" aria-label="Try interactive page aura">
+          <span class="aura-label">Try Live Aura</span>
+          <button class="aura-orb orb-default" type="button" data-pick="" aria-pressed="true" title="Default Cyan"></button>
+          <button class="aura-orb orb-thread" type="button" data-pick="thread" aria-pressed="false" title="The Golden Thread"></button>
+          <button class="aura-orb orb-shell" type="button" data-pick="shell" aria-pressed="false" title="The Listening Shell"></button>
+          <button class="aura-orb orb-ember" type="button" data-pick="ember" aria-pressed="false" title="The Last Ember"></button>
+          <button class="aura-orb orb-leaf" type="button" data-pick="leaf" aria-pressed="false" title="The Wandering Leaf"></button>
+        </div>
+      </div>
+      <div class="hero-canvas-wrap">
+        <canvas id="demo-membrane" aria-label="Interactive 3D wireframe membrane preview"></canvas>
+      </div>
+    </section>
+
+    <section class="block" id="preview">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Visual Design &amp; UI</div>
+          <h2>Apple Liquid Glass meets Generative 3D Art</h2>
+        </div>
+        <p>Four translucent pastel Mood Spheres orbit the live 3D Membrane, dynamically shifting the full-page theme, border lights, typography gradients, and gameplay physics.</p>
+      </div>
+      <div class="preview-card">
+        <img src="preview-main.png" alt="BEFORE AGAIN Start Page screenshot" />
+      </div>
+    </section>
+
+    <section class="block" id="puzzles">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Interactive Gameplay</div>
+          <h2>Three Custom 3D Canvas Micro-Games</h2>
+        </div>
+        <p>Built from scratch with HiDPI Canvas 2D perspective projection — zero heavy 3D engine dependencies, full pointer &amp; keyboard accessibility, and reduced-motion parity.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-kicker">Scene 01c · SeamPuzzle</div>
+          <h3>3D Seam Canyon</h3>
+          <p>Guide a volumetric spinning sphere between parting wireframe canyon walls, threading 3 floating diamond resonance gates for spark bursts, strain relief, and a clean-crossing bonus.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">Scene 03 · CollapseOfTime</div>
+          <h3>3D Singularity Vortex</h3>
+          <p>Stabilize a gyroscopic core inside a shrinking 3D halo over a receding time-vortex funnel during an 8.1s countdown to zero while catching 3 Temporal Memory Shards.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">Scene 05 · HarmonicLockPuzzle</div>
+          <h3>3D Harmonic Echo Chamber</h3>
+          <p>Phase-lock dual 3D oscilloscope ribbons over a rippling standing-wave floor mesh to tune your word's deterministic resonance beacon and chime 3 orbiting overtones.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="architecture">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Engineering &amp; AI</div>
+          <h2>Systems Under the Hood</h2>
+        </div>
+        <p>Server-side Claude orchestration paired with deterministic client physics and privacy-first local state.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-kicker">AI Persona · 13-Stage Oracle</div>
+          <h3>Vesper, Keeper of the Seam</h3>
+          <p>A multi-turn in-character companion drawer backed by Claude Messages API with strict persona masking, live passage context, German English-leak guards, and rich offline bilingual fallbacks.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">Epilogue · Constellation Forge</div>
+          <h3>What Remains &amp; Morphing Rebirth</h3>
+          <p>In Rebirth, the 3D Membrane continuously morphs through 4 sculptural forms (Torus Knot, Lotus Bloom, Double Helix, Star Nebula). In <em>What Remains</em>, players drag directly star-to-star to weave bespoke insights.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">Procedural Sound</div>
+          <h3>Web Audio Synesthesia</h3>
+          <p>Real-time chord pads and glass-piano chimes emit note events back into the 3D Membrane, rippling the wireframe, shifting its palette, and dampening vortex drift on the beat.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">Stack</div>
+          <h3>Modern Lightweight Architecture</h3>
+          <div class="pills" style="margin-top: 12px;">
+            <span class="pill">React 19</span>
+            <span class="pill">TypeScript 5.9</span>
+            <span class="pill">Vite 7</span>
+            <span class="pill">Express 5</span>
+            <span class="pill">Node 24</span>
+            <span class="pill">Claude API</span>
+            <span class="pill">Canvas 2D 3D</span>
+            <span class="pill">Web Audio</span>
+            <span class="pill">Playwright</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="run">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Try It Yourself</div>
+          <h2>Run Locally in 30 Seconds</h2>
+        </div>
+        <p>Works completely offline out of the box, or add <code>ANTHROPIC_API_KEY</code> in <code>.env</code> for live Claude narratives and Vesper chat.</p>
+      </div>
+      <pre><code>git clone https://github.com/georgieslab/BeforeAgain.git
+cd BeforeAgain
+npm ci
+npm run dev
+# Open http://127.0.0.1:5173</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <span>BEFORE AGAIN · Interactive Sci-Fi Micro-Game &amp; Portfolio Showcase</span>
+    <a href="https://github.com/georgieslab/BeforeAgain" target="_blank" rel="noopener noreferrer">github.com/georgieslab/BeforeAgain</a>
+  </footer>
+
+  <script>
+    // Interactive Aura Switcher
+    const auraColors = {
+      '':       ['#9de8f5', '#9288f0', '#e6f9ff'],
+      'thread': ['#f3dfb2', '#d4b472', '#fff7e2'],
+      'shell':  ['#d8c0fa', '#a584f0', '#f5ecff'],
+      'ember':  ['#f4beb6', '#e07a6c', '#fff0ec'],
+      'leaf':   ['#b6ebd8', '#5ec4a4', '#e8fff7']
+    };
+    let activeAura = '';
+    document.querySelectorAll('.aura-orb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeAura = btn.dataset.pick || '';
+        if (activeAura) document.documentElement.setAttribute('data-aura', activeAura);
+        else document.documentElement.removeAttribute('data-aura');
+        document.querySelectorAll('.aura-orb').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+
+    // Lightweight live 3D wireframe membrane sphere for the portfolio hero
+    const canvas = document.getElementById('demo-membrane');
+    const ctx = canvas.getContext('2d');
+    let aimX = 0, aimY = 0;
+    window.addEventListener('pointermove', e => {
+      aimX = (e.clientX / window.innerWidth - 0.5) * 0.7;
+      aimY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+    });
+
+    const cols = 30, rows = 22;
+    function render(now) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || 360;
+      const h = canvas.clientHeight || 360;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const t = now * 0.00075;
+      const cx = w / 2, cy = h / 2, sc = Math.min(w, h) * 0.38;
+      const yaw = t * 0.55 + aimX;
+      const pitch = -0.22 + aimY * 0.6 + Math.sin(t * 0.6) * 0.08;
+      const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const [c1, c2, c3] = auraColors[activeAura] || auraColors[''];
+
+      const pts = [];
+      for (let r = 0; r <= rows; r++) {
+        const v = (r / rows) * 2 - 1;
+        const lat = v * Math.PI * 0.5;
+        const sinL = Math.sin(lat), cosL = Math.cos(lat);
+        for (let c = 0; c <= cols; c++) {
+          const u = (c / cols) * 2 - 1;
+          const lon = u * Math.PI;
+          const twist = 0.36 * sinL + t * 0.25;
+          const bulge = 1 + 0.13 * Math.cos(3 * (lon + twist) - t * 0.5) * cosL + 0.06 * Math.sin(t + v * 2);
+          const rad = 0.86 * bulge * cosL;
+          const x = rad * Math.cos(lon + twist);
+          const y = 1.04 * bulge * sinL;
+          const z = rad * Math.sin(lon + twist);
+          const vx = x * cyw + z * syw;
+          const dz = z * cyw - x * syw;
+          const vy = y * cp - dz * sp;
+          const vz = dz * cp + y * sp;
+          const lens = sc / (1 - vz * 0.18);
+          pts.push([cx + vx * lens, cy + vy * lens, vz]);
+        }
+      }
+
+      const stride = cols + 1;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const a = pts[r * stride + c];
+          const b = pts[r * stride + c + 1];
+          const d = pts[(r + 1) * stride + c];
+          const zAvg = (a[2] + b[2] + d[2]) / 3;
+          const alpha = Math.max(0.08, Math.min(0.72, 0.28 + zAvg * 0.38));
+          ctx.strokeStyle = zAvg > 0.45 ? c3 : zAvg > 0 ? c1 : c2;
+          ctx.globalAlpha = alpha;
+          ctx.lineWidth = 0.65 + Math.max(0, zAvg) * 0.45;
+          ctx.beginPath();
+          ctx.moveTo(a[0], a[1]);
+          ctx.lineTo(b[0], b[1]);
+          ctx.lineTo(d[0], d[1]);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

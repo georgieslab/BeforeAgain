@@ -142,6 +142,15 @@ export const Ambience = forwardRef<AmbienceHandle, SoundScene & {
   }
   const label = copy[language][on ? 'audioOn' : 'audioOff']
   return <button className="audio" aria-label={label} title={label} aria-pressed={on} onClick={toggle}>
-    <Icon name={on ? 'sound' : 'muted'} size={19}/><span>{copy[language][on ? 'soundOn' : 'soundOff']}</span>
+    <Icon name={on ? 'sound' : 'muted'} size={19}/>
+    <span className="audio-switch" aria-hidden="true">
+      <span className="audio-thumb">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M10.5 2.5v8.2" />
+          <path d="M10.5 2.5c1.8.3 3 1.4 3 3" />
+          <circle cx="7.8" cy="11.4" r="2.3" fill="currentColor" stroke="none" />
+        </svg>
+      </span>
+    </span>
   </button>
 })

@@ -1095,7 +1095,33 @@ export default function App() {
           <Ambience ref={ambienceRef} language={language} phase={phase} started={started || awakening} entered={!!birth} gathered={opened} closing={showClosing} days={birth?.days ?? 0} stage={sceneFocus} rewindStartedAt={rewindStartedAt} slips={slips} tuning={tuneState} physics={semanticPhysics} tense={holdTheLine} onMusicState={setMusicState} />
           <div className="languages" role="group" aria-label={t.language}>{(['en', 'de'] as const).map(lang =>
             <button key={lang} lang={lang} title={t[lang]} aria-label={t[lang]} aria-pressed={language === lang}
-              disabled={(departing === 'waiting' || phase === 'waiting' || phase === 'rebirth') && language !== lang} onClick={() => setLanguage(lang)}>{lang.toUpperCase()}</button>)}</div>
+              disabled={(departing === 'waiting' || phase === 'waiting' || phase === 'rebirth') && language !== lang} onClick={() => setLanguage(lang)}>
+              <span className="lang-flag" aria-hidden="true">
+                {lang === 'en' ? (
+                  <svg viewBox="0 0 24 24" width="20" height="20">
+                    <clipPath id="flag-en"><circle cx="12" cy="12" r="11" /></clipPath>
+                    <g clipPath="url(#flag-en)">
+                      <rect width="24" height="24" fill="#1d3b7a" />
+                      <path d="M0 0L24 24M24 0L0 24" stroke="#ffffff" strokeWidth="4.4" />
+                      <path d="M0 0L24 24M24 0L0 24" stroke="#d93848" strokeWidth="2.1" />
+                      <path d="M12 0V24M0 12H24" stroke="#ffffff" strokeWidth="6" />
+                      <path d="M12 0V24M0 12H24" stroke="#d93848" strokeWidth="3.4" />
+                    </g>
+                    <circle cx="12" cy="12" r="10.8" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="0.9" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" width="20" height="20">
+                    <clipPath id="flag-de"><circle cx="12" cy="12" r="11" /></clipPath>
+                    <g clipPath="url(#flag-de)">
+                      <rect width="24" height="8" y="0" fill="#1b1d24" />
+                      <rect width="24" height="8" y="8" fill="#d93842" />
+                      <rect width="24" height="8" y="16" fill="#f2c94c" />
+                    </g>
+                    <circle cx="12" cy="12" r="10.8" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="0.9" />
+                  </svg>
+                )}
+              </span>
+            </button>)}</div>
         </div>
       </header>
       <main className="stage" data-started={started ? 'true' : 'false'} data-awakening={awakening ? 'true' : undefined} data-phase={phase} data-departing={departing || undefined}
