@@ -6,6 +6,7 @@ import { createOracleEngine, validOracleInput } from './oracle.mjs'
 
 const app = express()
 app.disable('x-powered-by')
+app.set('trust proxy', 1)
 const server = createServer(app)
 const engine = createEngine({ apiKey: process.env.ANTHROPIC_API_KEY, model: process.env.CLAUDE_MODEL || undefined })
 const oracleEngine = createOracleEngine({ apiKey: process.env.ANTHROPIC_API_KEY, model: process.env.CLAUDE_MODEL || undefined })
@@ -23,7 +24,7 @@ app.post('/api/narrative', express.json({ limit: '2kb' }), async (req, res) => {
   if (origin && URL.parse(origin)?.host !== req.get('host')) return res.sendStatus(403)
   const input = validInput(req.body)
   if (!input) return res.status(400).json({ error: 'invalid_input' })
-  const ip = req.socket.remoteAddress
+  const ip = req.ip || req.socket.remoteAddress
   let slot = windows.get(ip)
   if (!slot || slot.until <= Date.now()) {
     slot = { count: 0, until: Date.now() + 60000 }
@@ -38,7 +39,7 @@ app.post('/api/oracle', express.json({ limit: '16kb' }), async (req, res) => {
   if (origin && URL.parse(origin)?.host !== req.get('host')) return res.sendStatus(403)
   const input = validOracleInput(req.body)
   if (!input) return res.status(400).json({ error: 'invalid_input' })
-  const ip = req.socket.remoteAddress
+  const ip = req.ip || req.socket.remoteAddress
   let slot = oracleWindows.get(ip)
   if (!slot || slot.until <= Date.now()) {
     slot = { count: 0, until: Date.now() + 60000 }
@@ -47,6 +48,7 @@ app.post('/api/oracle', express.json({ limit: '16kb' }), async (req, res) => {
   if (++slot.count > 45) return res.set('Retry-After', String(Math.ceil((slot.until - Date.now()) / 1000))).status(429).json({ error: 'rate_limited' })
   res.json(await oracleEngine(input))
 })
+app.get('/health', (_req, res) => res.json({ ok: true }))
 app.use('/api', (_req, res) => res.sendStatus(404))
 app.use((error, _req, res, _next) => res.status(error.status || 500).json({ error: 'request_failed' }))
 if (process.argv.includes('--dev')) {
@@ -58,4 +60,5 @@ if (process.argv.includes('--dev')) {
   app.get('/', (_req, res) => res.sendFile(resolve('dist/index.html')))
 }
 const port = Number(process.env.PORT || 5173)
-server.listen(port, '127.0.0.1', () => console.log('BEFORE AGAIN · http://127.0.0.1:' + server.address().port))
+const host = process.env.HOST || (process.argv.includes('--dev') || process.env.PORT === '0' ? '127.0.0.1' : '0.0.0.0')
+server.listen(port, host, () => console.log(`BEFORE AGAIN · http://${host === '0.0.0.0' ? '127.0.0.1' : host}:${server.address().port}`))

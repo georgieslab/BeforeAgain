@@ -1,10 +1,10 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type RefObject } from 'react'
 import { Icon } from './Icons'
 import { copy } from './copy'
-import type { Language, SemanticPhysics } from '../shared/story'
+import type { Language, Motif, SemanticPhysics } from '../shared/story'
 import { createSoundscape, type MusicNote, type SoundScene } from './soundscape'
 
-export type AmbienceHandle = { startFromGesture: () => void }
+export type AmbienceHandle = { startFromGesture: () => void; playMoodChime: (mood: Motif | null) => void }
 
 export const Ambience = forwardRef<AmbienceHandle, SoundScene & {
   language: Language
@@ -62,6 +62,9 @@ export const Ambience = forwardRef<AmbienceHandle, SoundScene & {
       if (!userMuted.current && !sound.current) {
         void enable()
       }
+    },
+    playMoodChime(mood: Motif | null) {
+      sound.current?.moodChime(mood)
     }
   }))
 

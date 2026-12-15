@@ -291,7 +291,7 @@
 }
 
 /* Shared Liquid Glass Capsule Chrome for Topbar Controls */
-.universe .topbar :is(.github-link, .vesper-toggle, .audio, .anchors-hud) {
+.universe .topbar :is(.github-link, .vesper-toggle, .audio, .fullscreen-toggle, .anchors-hud) {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -330,8 +330,15 @@
   padding: 0 12px;
   gap: 8px;
 }
-.universe .topbar :is(.github-link, .vesper-toggle, .audio):is(:hover, :focus-visible),
+.universe .topbar .fullscreen-toggle {
+  width: 38px;
+  min-width: 38px;
+  padding: 0;
+  justify-content: center;
+}
+.universe .topbar :is(.github-link, .vesper-toggle, .audio, .fullscreen-toggle):is(:hover, :focus-visible),
 .universe .topbar .vesper-toggle.vesper-active,
+.universe .topbar .fullscreen-toggle.fullscreen-active,
 .universe .topbar .audio[aria-pressed="true"] {
   transform: translateY(-1px) scale(1.02);
   border-color: var(--theme-accent);
@@ -347,12 +354,12 @@
     0 10px 24px rgba(0, 0, 0, 0.38),
     0 0 22px var(--theme-accent-soft);
 }
-.universe .topbar :is(.github-link, .vesper-toggle, .audio):active {
+.universe .topbar :is(.github-link, .vesper-toggle, .audio, .fullscreen-toggle):active {
   transform: translateY(0) scale(0.975);
 }
 
 /* Round Glassy Icon Wells inside Topbar Buttons */
-.universe .topbar :is(.github-link, .vesper-toggle, .audio) svg {
+.universe .topbar :is(.github-link, .vesper-toggle, .audio, .fullscreen-toggle) svg {
   width: 24px;
   height: 24px;
   padding: 4.5px;
@@ -366,13 +373,18 @@
     0 2px 8px rgba(0, 0, 0, 0.25);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
-.universe .topbar :is(.github-link, .vesper-toggle, .audio):is(:hover, :focus-visible) svg,
+.universe .topbar :is(.github-link, .vesper-toggle, .audio, .fullscreen-toggle):is(:hover, :focus-visible) svg,
 .universe .topbar .vesper-toggle.vesper-active svg,
+.universe .topbar .fullscreen-toggle.fullscreen-active svg,
 .universe .topbar .audio[aria-pressed="true"] svg {
   transform: scale(1.06);
   border-color: var(--theme-accent);
   background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.32), var(--theme-accent-soft) 85%);
   color: #ffffff;
+}
+:fullscreen .shell,
+:-webkit-full-screen .shell {
+  max-width: 100%;
 }
 .universe .vesper-toggle svg circle {
   fill: var(--theme-accent);
@@ -469,6 +481,7 @@
 }
 @media (max-width: 660px) {
   .audio-switch { display: none; }
+  .universe .topbar .fullscreen-toggle { width: 36px; min-width: 36px; height: 36px; min-height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sound-eq .eq-bar,
@@ -568,6 +581,7 @@
 }
 @media (max-width: 660px) {
   .audio-switch { display: none; }
+  .universe .topbar .fullscreen-toggle { width: 36px; min-width: 36px; height: 36px; min-height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sound-eq .eq-bar,

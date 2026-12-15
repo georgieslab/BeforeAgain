@@ -1054,6 +1054,43 @@ export default function App() {
   const handleDatePreview = useCallback((days: number | null, parts: number) => {
     setDatePreview(prev => (prev.days === days && prev.parts === parts ? prev : { days, parts }))
   }, [])
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const fullscreenSupported = typeof document !== 'undefined' && Boolean(
+    document.fullscreenEnabled || (document as unknown as { webkitFullscreenEnabled?: boolean }).webkitFullscreenEnabled
+  )
+  useEffect(() => {
+    const sync = () => {
+      const doc = document as Document & { webkitFullscreenElement?: Element | null }
+      setIsFullscreen(Boolean(document.fullscreenElement || doc.webkitFullscreenElement))
+    }
+    sync()
+    document.addEventListener('fullscreenchange', sync)
+    document.addEventListener('webkitfullscreenchange', sync)
+    return () => {
+      document.removeEventListener('fullscreenchange', sync)
+      document.removeEventListener('webkitfullscreenchange', sync)
+    }
+  }, [])
+  const toggleFullscreen = useCallback(async () => {
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null
+      webkitExitFullscreen?: () => Promise<void> | void
+    }
+    const root = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void
+    }
+    try {
+      if (document.fullscreenElement || doc.webkitFullscreenElement) {
+        if (document.exitFullscreen) await document.exitFullscreen()
+        else await doc.webkitExitFullscreen?.()
+      } else {
+        if (root.requestFullscreen) await root.requestFullscreen()
+        else await root.webkitRequestFullscreen?.()
+      }
+    } catch {
+      // Browser denied fullscreen or user exited during transition
+    }
+  }, [])
   const modalActive = showRemains || voidDissolved || !!bargain
   const title = (lines: string[]) => <h1>{lines[0]}<br/><em>{lines[1]}</em></h1>
   const action = (label: string, f: () => void) => <ActionButton onClick={f}>{label}</ActionButton>
@@ -1093,6 +1130,38 @@ export default function App() {
             </button>
           )}
           <Ambience ref={ambienceRef} language={language} phase={phase} started={started || awakening} entered={!!birth} gathered={opened} closing={showClosing} days={birth?.days ?? 0} stage={sceneFocus} rewindStartedAt={rewindStartedAt} slips={slips} tuning={tuneState} physics={semanticPhysics} tense={holdTheLine} onMusicState={setMusicState} />
+          {fullscreenSupported && (
+            <button
+              type="button"
+              className={'fullscreen-toggle' + (isFullscreen ? ' fullscreen-active' : '')}
+              aria-pressed={isFullscreen}
+              aria-label={language === 'de'
+                ? (isFullscreen ? 'Vollbild beenden' : 'Vollbild aktivieren')
+                : (isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen')}
+              title={language === 'de'
+                ? (isFullscreen ? 'Vollbild beenden' : 'Vollbild aktivieren')
+                : (isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen')}
+              onClick={() => void toggleFullscreen()}
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {isFullscreen ? (
+                  <>
+                    <path d="M9 4v5H4" />
+                    <path d="M15 4v5h5" />
+                    <path d="M9 20v-5H4" />
+                    <path d="M15 20v-5h5" />
+                  </>
+                ) : (
+                  <>
+                    <path d="M4 9V4h5" />
+                    <path d="M20 9V4h-5" />
+                    <path d="M4 15v5h5" />
+                    <path d="M20 15v5h-5" />
+                  </>
+                )}
+              </svg>
+            </button>
+          )}
           <div className="languages" role="group" aria-label={t.language}>{(['en', 'de'] as const).map(lang =>
             <button key={lang} lang={lang} title={t[lang]} aria-label={t[lang]} aria-pressed={language === lang}
               disabled={(departing === 'waiting' || phase === 'waiting' || phase === 'rebirth') && language !== lang} onClick={() => setLanguage(lang)}>
@@ -1136,6 +1205,7 @@ export default function App() {
         style={{ '--word-tint': echo.hue + 'deg', '--music-energy': String(musicState.note?.intensity ?? 0), '--attunement-hue': `${210 + sigil.density * 40}deg` } as CSSProperties}>
         <Membrane phase={phase} booting={!booted} started={started} awakeningAt={awakeningAt} rewindStartedAt={rewindStartedAt} closingAt={closingAt} entered={!!birth} gathered={opened} edits={dateEdits} previewDays={birth ? null : datePreview.days} dateProgress={birth ? 3 : datePreview.parts} stroke={phase === 'question' ? wordStroke : dateStroke} days={birth?.days} echo={echo} quiescent={modalActive} seamAperture={seamAperture} tuning={tuneState} physics={semanticPhysics} claudePulse={claudePulse} musicOn={musicState.active} musicNote={musicState.note} mood={selectedMotif} motion={reading?.story.animation} attunementSigil={sigil} wakeHue={started || awakening ? undefined : wokeHue} motifHue={motifHue} language={language} onSelectMood={next => {
           setSelectedMotif(next)
+          ambienceRef.current?.playMoodChime(next)
           if (next === 'thread') fireClaudePulse('crystalline')
           else if (next === 'shell') fireClaudePulse('tidal')
           else if (next === 'ember') fireClaudePulse('tremor')
