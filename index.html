@@ -1,7 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="background:#08090e">
   <head>
     <meta charset="utf-8" />
+    <script>
+      if (location.hostname.endsWith('github.io') && !location.pathname.includes('/docs/')) {
+        location.replace(location.pathname.replace(/\/(?:index\.html)?$/, '') + '/docs/');
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080a10" />
     <meta name="application-name" content="BEFORE AGAIN" />
